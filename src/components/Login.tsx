@@ -1,21 +1,22 @@
-import React, { useState } from "react";
-import type { Participant } from "../types";
+import { useState } from "react";
+import type { ParticipantRow } from "../types/database";
 
 interface LoginProps {
-  onLogin: (participant: Participant) => void;
+  onLogin: (participant: ParticipantRow) => void;
 }
 
 export default function Login({ onLogin }: LoginProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (name.trim() && phone.trim()) {
       onLogin({
+        id: `participant-${Date.now()}`,
         name: name.trim(),
         phone: phone.trim(),
-        createdAt: new Date().toISOString(),
+        created_at: new Date().toISOString(),
       });
     }
   };
@@ -57,7 +58,7 @@ export default function Login({ onLogin }: LoginProps) {
 
           <button
             type="submit"
-            className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold py-3 rounded-lg hover:shadow-lg transition-shadow"
+            className="w-full bg-linear-to-r from-blue-500 to-purple-600 text-white font-bold py-3 rounded-lg hover:shadow-lg transition-shadow"
           >
             Comenzar
           </button>

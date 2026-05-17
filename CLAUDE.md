@@ -101,8 +101,8 @@ Cada premio requiere:
 ### 🔄 Fase 2: Integración Supabase
 - [x] Configurar cliente de Supabase
 - [x] Variables de entorno (.env.local)
-- [ ] Crear tabla de participantes
-- [ ] Crear tabla de resultados
+- [x] Crear tabla de participantes
+- [x] Crear tabla de resultados
 - [ ] Guardar resultados en DB
 
 ### ⏳ Fase 3: Dashboard
