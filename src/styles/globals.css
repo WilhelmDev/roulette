@@ -6,6 +6,98 @@
   }
 
   body {
-    @apply bg-gray-50;
+    background-color: #0F0F23;
+    color: #e2e8f0;
+    font-family: 'Chakra Petch', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
   }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* ── Custom animations ─────────────────────────── */
+
+@keyframes button-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 20px rgba(244, 63, 94, 0.5),
+      0 0 40px rgba(244, 63, 94, 0.2),
+      0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+  50% {
+    box-shadow:
+      0 0 35px rgba(244, 63, 94, 0.85),
+      0 0 70px rgba(244, 63, 94, 0.4),
+      0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@keyframes float-up {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-7px); }
+}
+
+@keyframes result-in {
+  from { opacity: 0; transform: scale(0.82) translateY(24px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -20px) scale(1.05); }
+  66%       { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+@keyframes spin-indicator {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-button-pulse {
+  animation: button-pulse 2.2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float-up 3.5s ease-in-out infinite;
+}
+
+.animate-result-in {
+  animation: result-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-orb {
+  animation: orb-drift 12s ease-in-out infinite;
+}
+
+.animate-spin-indicator {
+  animation: spin-indicator 1s linear infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-button-pulse,
+  .animate-float,
+  .animate-orb {
+    animation: none;
+  }
+}
+
+/* ── Glassmorphism card ─────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ── Gaming font ────────────────────────────────── */
+.font-gaming {
+  font-family: 'Russo One', sans-serif;
+  letter-spacing: 0.05em;
 }
