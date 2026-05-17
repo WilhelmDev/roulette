@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import type { Participant, RouletteResult } from "../types";
+import type { ParticipantRow, RouletteResultRow } from "../types/database";
 
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
@@ -15,7 +15,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 export async function saveParticipant(
   name: string,
   phone: string
-): Promise<Participant> {
+): Promise<ParticipantRow> {
   const { data, error } = await supabase
     .from("participants")
     .insert({ name, phone })
@@ -30,7 +30,7 @@ export async function saveRouletteResult(
   participantId: string,
   prizeId: number,
   prizeName: string
-): Promise<RouletteResult> {
+): Promise<RouletteResultRow> {
   const { data, error } = await supabase
     .from("roulette_results")
     .insert({
@@ -45,7 +45,7 @@ export async function saveRouletteResult(
   return data;
 }
 
-export async function getAllResults(): Promise<RouletteResult[]> {
+export async function getAllResults(): Promise<RouletteResultRow[]> {
   const { data, error } = await supabase
     .from("roulette_results")
     .select("*")

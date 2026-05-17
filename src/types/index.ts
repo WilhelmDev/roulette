@@ -1,18 +1,7 @@
-export interface Participant {
-  id: string;
-  name: string;
-  phone: string;
-  created_at: string;
-}
+// Re-export database types for convenience
+export type { ParticipantRow as Participant, RouletteResultRow as RouletteResult, LoginFormData, SpinResult } from './database';
 
-export interface RouletteResult {
-  id: string;
-  participant_id: string;
-  prize_id: number;
-  prize_name: string;
-  created_at: string;
-}
-
+// Domain types
 export interface Prize {
   id: number;
   name: string;
