@@ -1,5 +1,7 @@
 import { useState } from "react";
 import type { ParticipantRow } from "../types/database";
+import { useLang } from "../i18n/LangContext";
+import { LangSwitcher } from "../i18n/LangSwitcher";
 
 interface LoginProps {
   onLogin: (participant: ParticipantRow) => void;
@@ -31,6 +33,7 @@ function WheelIcon() {
 export default function Login({ onLogin }: LoginProps) {
   const [name, setName]   = useState("");
   const [phone, setPhone] = useState("");
+  const { t } = useLang();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -57,6 +60,11 @@ export default function Login({ onLogin }: LoginProps) {
         style={{ background: "radial-gradient(circle, rgba(244,63,94,0.15) 0%, transparent 70%)", filter: "blur(60px)", animationDelay: "4s" }}
       />
 
+      {/* Language switcher */}
+      <div className="absolute top-5 right-5 z-20">
+        <LangSwitcher />
+      </div>
+
       <div className="relative w-full max-w-sm z-10">
 
         {/* Logo */}
@@ -76,10 +84,10 @@ export default function Login({ onLogin }: LoginProps) {
             className="font-gaming text-4xl text-white"
             style={{ textShadow: "0 0 25px rgba(167,139,250,0.7), 0 0 50px rgba(124,58,237,0.35)" }}
           >
-            RULETA
+            {t.appTitle}
           </h1>
           <p className="mt-2 text-purple-300/70 text-xs tracking-[0.2em] uppercase">
-            Gira y gana premios
+            {t.appSubtitle}
           </p>
         </div>
 
@@ -92,14 +100,14 @@ export default function Login({ onLogin }: LoginProps) {
                 htmlFor="login-name"
                 className="block text-[10px] font-semibold text-purple-300 mb-2 tracking-[0.18em] uppercase"
               >
-                Nombre
+                {t.labelName}
               </label>
               <input
                 id="login-name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Tu nombre completo"
+                placeholder={t.placeholderName}
                 required
                 autoComplete="given-name"
                 className="w-full px-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/25 outline-none text-base transition-all duration-200 focus:border-purple-500/60 focus:bg-white/8"
@@ -112,14 +120,14 @@ export default function Login({ onLogin }: LoginProps) {
                 htmlFor="login-phone"
                 className="block text-[10px] font-semibold text-purple-300 mb-2 tracking-[0.18em] uppercase"
               >
-                Teléfono
+                {t.labelPhone}
               </label>
               <input
                 id="login-phone"
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+1 234 567 890"
+                placeholder={t.placeholderPhone}
                 required
                 autoComplete="tel"
                 className="w-full px-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/25 outline-none text-base transition-all duration-200 focus:border-purple-500/60 focus:bg-white/8"
@@ -144,7 +152,7 @@ export default function Login({ onLogin }: LoginProps) {
                   "0 0 20px rgba(124,58,237,0.45), 0 4px 20px rgba(0,0,0,0.35)";
               }}
             >
-              COMENZAR
+              {t.btnStart}
             </button>
 
           </form>

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { PRIZES } from "../constants/prizes";
 import { getRandomPrize, calculateSpinAnimation } from "../services/roulette";
 import type { ParticipantRow, RouletteResultRow } from "../types/database";
+import { useLang } from "../i18n/LangContext";
+import { LangSwitcher } from "../i18n/LangSwitcher";
 
 interface RouletteProps {
   participant: ParticipantRow;
@@ -58,6 +60,7 @@ export default function Roulette({ participant, onResult }: RouletteProps) {
   const [isSpinning, setIsSpinning] = useState(false);
   const [lastResult, setLastResult] = useState<{ prize: string; id: number } | null>(null);
   const [showResult, setShowResult] = useState(false);
+  const { t } = useLang();
 
   const handleSpin = () => {
     if (isSpinning) return;
@@ -110,16 +113,21 @@ export default function Roulette({ participant, onResult }: RouletteProps) {
         }}
       />
 
+      {/* Language switcher */}
+      <div className="absolute top-5 right-5 z-20">
+        <LangSwitcher />
+      </div>
+
       {/* ── Header ─────────────────────────────────── */}
       <header className="text-center mb-7 relative z-10">
         <h1
           className="font-gaming text-4xl sm:text-5xl text-white"
           style={{ textShadow: "0 0 28px rgba(167,139,250,0.75), 0 0 56px rgba(124,58,237,0.35)" }}
         >
-          RULETA
+          {t.appTitle}
         </h1>
         <p className="mt-2 text-purple-300/75 text-sm">
-          Bienvenido,{" "}
+          {t.welcome}{" "}
           <span className="text-white font-semibold">{participant.name}</span>
         </p>
       </header>
@@ -220,7 +228,7 @@ export default function Roulette({ participant, onResult }: RouletteProps) {
       <button
         onClick={handleSpin}
         disabled={isSpinning}
-        aria-label={isSpinning ? "Girando la ruleta" : "Girar la ruleta"}
+        aria-label={isSpinning ? t.btnSpinning : t.btnSpin}
         className={`relative z-10 font-gaming text-xl text-white rounded-full cursor-pointer transition-colors duration-200 disabled:cursor-not-allowed ${!isSpinning ? "animate-button-pulse" : ""}`}
         style={{
           minHeight:  "64px",
@@ -241,10 +249,10 @@ export default function Roulette({ participant, onResult }: RouletteProps) {
               <circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,0.25)" strokeWidth="3" />
               <path d="M12 2a10 10 0 0 1 10 10" stroke="white" strokeWidth="3" strokeLinecap="round" />
             </svg>
-            GIRANDO...
+            {t.btnSpinning}
           </span>
         ) : (
-          "GIRAR"
+          t.btnSpin
         )}
       </button>
 
@@ -278,7 +286,7 @@ export default function Roulette({ participant, onResult }: RouletteProps) {
             </div>
 
             <p className="text-[10px] tracking-[0.22em] uppercase text-purple-300/70 mb-2">
-              ¡Felicidades!
+              {t.congrats}
             </p>
 
             <h2
@@ -289,7 +297,7 @@ export default function Roulette({ participant, onResult }: RouletteProps) {
             </h2>
 
             <p className="text-slate-400 text-sm mb-7">
-              {participant.name}, has ganado este premio
+              {participant.name}, {t.prizeWon}
             </p>
 
             <button
@@ -309,7 +317,7 @@ export default function Roulette({ participant, onResult }: RouletteProps) {
                   `0 0 22px ${prizeColor}45`;
               }}
             >
-              CONTINUAR
+              {t.btnContinue}
             </button>
           </div>
         </div>

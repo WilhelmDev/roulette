@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Login from "./Login";
 import Roulette from "./Roulette";
+import { LangProvider } from "../i18n/LangContext";
 import type { ParticipantRow, RouletteResultRow } from "../types/database";
 
 export default function AppClient() {
@@ -16,9 +17,12 @@ export default function AppClient() {
     setResults([...results, result]);
   };
 
-  if (!currentParticipant) {
-    return <Login onLogin={handleLogin} />;
-  }
-
-  return <Roulette participant={currentParticipant} onResult={handleResult} />;
+  return (
+    <LangProvider>
+      {!currentParticipant
+        ? <Login onLogin={handleLogin} />
+        : <Roulette participant={currentParticipant} onResult={handleResult} />
+      }
+    </LangProvider>
+  );
 }
